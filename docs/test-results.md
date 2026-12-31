@@ -21,4 +21,4 @@ Screenshots were captured by Playwright from the running application.
 - [Desktop homepage](screenshots/home-desktop.png)
 - [Mobile homepage](screenshots/home-mobile.png)
 
-Live Razorpay checkout, email delivery and a two-device video call were not verified because external credentials and network infrastructure were unavailable. The API tests use synthetic data in the local database. These checks are a development baseline, not a production security audit.
+Live Razorpay checkout, email delivery and a two-device video call were not verified because external credentials and network infrastructure were unavailable. The API tests use synthetic data in the local database. The npm audit reported four high-severity advisories involving Prisma tooling and transitive dependencies after updating Zod. The proposed fix requires a major Prisma upgrade and remains pending. These checks are a development baseline, not a production security audit.
