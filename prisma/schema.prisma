@@ -1,0 +1,251 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url = env("DATABASE_URL")
+}
+enum Role {
+  PATIENT
+  DOCTOR
+  THERAPIST
+  DENTIST
+  PHARMACIST
+  LAB_TECH
+  RECEPTIONIST
+  ADMIN
+}
+enum AppointmentStatus {
+  BOOKED
+  CANCELLED
+  COMPLETED
+}
+model User {
+  id String @id @default(cuid())
+  email String @unique
+  name String
+  passwordHash String
+  role Role @default(PATIENT)
+  specialty String?
+  bio String?
+  hospitalId String?
+  hospital Hospital? @relation(fields: [hospitalId], references: [id])
+  createdAt DateTime @default(now())
+  slots Slot[]
+  patientVisits Appointment[] @relation("PatientVisits")
+  providerVisits Appointment[] @relation("ProviderVisits")
+  records MedicalRecord[]
+  orders Order[]
+  labBookings LabBooking[]
+  moods Mood[]
+  journals Journal[]
+  tickets Ticket[]
+  notifications Notification[]
+  messages Message[]
+  consentsGiven Consent[] @relation("ConsentOwner")
+  consentsTo Consent[] @relation("ConsentRecipient")
+  resetTokens ResetToken[]
+  @@index([role, specialty])
+}
+model Hospital {
+  id String @id @default(cuid())
+  name String @unique
+  city String
+  address String
+  emergency String
+  facilities String
+  users User[]
+  departments Department[]
+  beds Bed[]
+}
+model Department {
+  id String @id @default(cuid())
+  name String
+  hospitalId String
+  hospital Hospital @relation(fields: [hospitalId], references: [id])
+  @@unique([hospitalId, name])
+}
+model Bed {
+  id String @id @default(cuid())
+  label String
+  ward String
+  occupied Boolean @default(false)
+  hospitalId String
+  hospital Hospital @relation(fields: [hospitalId], references: [id])
+  admissions Admission[]
+  @@unique([hospitalId, label])
+}
+model Admission {
+  id String @id @default(cuid())
+  bedId String
+  bed Bed @relation(fields: [bedId], references: [id])
+  patientId String
+  startedAt DateTime @default(now())
+  endedAt DateTime?
+}
+model Slot {
+  id String @id @default(cuid())
+  providerId String
+  provider User @relation(fields: [providerId], references: [id])
+  startsAt DateTime
+  booked Boolean @default(false)
+  visits Appointment[]
+  @@unique([providerId, startsAt])
+}
+model Appointment {
+  id String @id @default(cuid())
+  patientId String
+  patient User @relation("PatientVisits", fields: [patientId], references: [id])
+  providerId String
+  provider User @relation("ProviderVisits", fields: [providerId], references: [id])
+  slotId String
+  slot Slot @relation(fields: [slotId], references: [id])
+  status AppointmentStatus @default(BOOKED)
+  mode String @default("IN_PERSON")
+  createdAt DateTime @default(now())
+  messages Message[]
+  records MedicalRecord[]
+  @@index([patientId, status])
+  @@index([providerId, status])
+}
+model Message {
+  id String @id @default(cuid())
+  appointmentId String
+  appointment Appointment @relation(fields: [appointmentId], references: [id])
+  senderId String
+  sender User @relation(fields: [senderId], references: [id])
+  text String
+  createdAt DateTime @default(now())
+  @@index([appointmentId, createdAt])
+}
+model MedicalRecord {
+  id String @id @default(cuid())
+  patientId String
+  patient User @relation(fields: [patientId], references: [id])
+  appointmentId String?
+  appointment Appointment? @relation(fields: [appointmentId], references: [id])
+  type String
+  title String
+  notes String
+  file Bytes?
+  mime String?
+  createdAt DateTime @default(now())
+  @@index([patientId, createdAt])
+}
+model Consent {
+  id String @id @default(cuid())
+  ownerId String
+  owner User @relation("ConsentOwner", fields: [ownerId], references: [id])
+  recipientId String
+  recipient User @relation("ConsentRecipient", fields: [recipientId], references: [id])
+  recordId String
+  createdAt DateTime @default(now())
+  @@unique([recipientId, recordId])
+}
+model Product {
+  id String @id @default(cuid())
+  name String @unique
+  category String
+  price Int
+  stock Int
+  requiresRx Boolean @default(false)
+  orderItems OrderItem[]
+}
+model Order {
+  id String @id @default(cuid())
+  userId String
+  user User @relation(fields: [userId], references: [id])
+  status String @default("PENDING_REVIEW")
+  total Int
+  rxRecordId String?
+  createdAt DateTime @default(now())
+  items OrderItem[]
+  invoice Invoice?
+}
+model OrderItem {
+  id String @id @default(cuid())
+  orderId String
+  order Order @relation(fields: [orderId], references: [id])
+  productId String
+  product Product @relation(fields: [productId], references: [id])
+  quantity Int
+  price Int
+  @@unique([orderId, productId])
+}
+model LabTest {
+  id String @id @default(cuid())
+  name String @unique
+  price Int
+  home Boolean @default(true)
+  bookings LabBooking[]
+}
+model LabBooking {
+  id String @id @default(cuid())
+  patientId String
+  patient User @relation(fields: [patientId], references: [id])
+  testId String
+  test LabTest @relation(fields: [testId], references: [id])
+  collection String
+  scheduledAt DateTime
+  status String @default("BOOKED")
+  invoice Invoice?
+}
+model Invoice {
+  id String @id @default(cuid())
+  userId String
+  amount Int
+  status String @default("UNPAID")
+  orderId String? @unique
+  order Order? @relation(fields: [orderId], references: [id])
+  labBookingId String? @unique
+  labBooking LabBooking? @relation(fields: [labBookingId], references: [id])
+  createdAt DateTime @default(now())
+}
+model Mood {
+  id String @id @default(cuid())
+  userId String
+  user User @relation(fields: [userId], references: [id])
+  score Int
+  createdAt DateTime @default(now())
+}
+model Journal {
+  id String @id @default(cuid())
+  userId String
+  user User @relation(fields: [userId], references: [id])
+  text String
+  createdAt DateTime @default(now())
+}
+model Article {
+  id String @id @default(cuid())
+  title String @unique
+  category String
+  summary String
+  body String
+  sourceUrl String
+  published Boolean @default(true)
+}
+model Ticket {
+  id String @id @default(cuid())
+  userId String
+  user User @relation(fields: [userId], references: [id])
+  subject String
+  message String
+  status String @default("OPEN")
+  createdAt DateTime @default(now())
+}
+model Notification {
+  id String @id @default(cuid())
+  userId String
+  user User @relation(fields: [userId], references: [id])
+  text String
+  read Boolean @default(false)
+  createdAt DateTime @default(now())
+  @@index([userId, read])
+}
+model ResetToken {
+  id String @id @default(cuid())
+  userId String
+  user User @relation(fields: [userId], references: [id])
+  hash String @unique
+  expiresAt DateTime
+}
