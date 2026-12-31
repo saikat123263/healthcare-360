@@ -20,11 +20,11 @@ export const tokenHash = (token) =>
 export const issueToken = (user) =>
   jwt.sign({ sub: user.id }, secret, {
     expiresIn: "8h",
-    issuer: "healthcare360",
+    issuer: "healthclinic24x7",
   });
 export function readToken(token) {
   try {
-    return jwt.verify(token, secret, { issuer: "healthcare360" }).sub;
+    return jwt.verify(token, secret, { issuer: "healthclinic24x7" }).sub;
   } catch {
     return null;
   }

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title"><title id="title">HealthClinic 24x7 emblem</title>
+  <defs>
+    <linearGradient id="clinic-bg" x1="4" y1="3" x2="60" y2="63" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#07566A"/><stop offset=".55" stop-color="#087F87"/><stop offset="1" stop-color="#16A797"/>
+    </linearGradient>
+    <linearGradient id="clinic-white" x1="17" y1="12" x2="45" y2="52" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/><stop offset="1" stop-color="#D9F5EF"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="62" height="62" rx="18" fill="url(#clinic-bg)"/>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="17.5" fill="none" stroke="#FFFFFF" stroke-opacity=".19"/>
+  <path d="M27 11h10a4 4 0 0 1 4 4v8h8a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4h-8v8a4 4 0 0 1-4 4H27a4 4 0 0 1-4-4v-8h-8a4 4 0 0 1-4-4V27a4 4 0 0 1 4-4h8v-8a4 4 0 0 1 4-4Z" fill="url(#clinic-white)"/>
+  <path d="M32 40.5s-9.3-5.6-9.3-11.1a5.3 5.3 0 0 1 9.3-3.5 5.3 5.3 0 0 1 9.3 3.5c0 5.5-9.3 11.1-9.3 11.1Z" fill="#087D83"/>
+  <path d="M25.5 31.6h3.1l1.8-3.4 2.4 6.1 1.7-3.1h3.9" fill="none" stroke="#E7FFFA" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

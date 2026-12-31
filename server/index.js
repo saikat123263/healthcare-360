@@ -90,7 +90,7 @@ try {
   }
   const port = Number(process.env.PORT || 3000);
   server.listen(port, "127.0.0.1", () =>
-    console.log("HealthCare 24 × 7 running at http://127.0.0.1:" + port),
+    console.log("HealthClinic 24x7 running at http://127.0.0.1:" + port),
   );
   for (const sig of ["SIGINT", "SIGTERM"])
     process.on(sig, () => {

@@ -85,7 +85,7 @@ for (const [path, methods] of Object.entries(operations)) {
 export const apiSpec = {
   openapi: "3.0.3",
   info: {
-    title: "HealthCare 360 API",
+    title: "HealthClinic 24x7 API",
     version: "1.0.0",
     description:
       "Local healthcare platform API. See docs/API.md for request examples and access rules.",

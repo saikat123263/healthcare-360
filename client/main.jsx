@@ -226,23 +226,11 @@ function App() {
 }
 function Brand() {
   return (
-    <Link to="/" className="brand" aria-label="HealthCare 24 by 7 home">
+    <Link to="/" className="brand" aria-label="HealthClinic 24x7 home">
       <span className="brandmark">
-        <svg viewBox="0 0 40 40" fill="none">
-          <path d="M15 5h10v10h10v10H25v10H15V25H5V15h10z" fill="white" />
-          <path
-            d="M9 21h6l3-6 4 12 3-6h6"
-            stroke="#118487"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
+        <img src="/healthclinic-mark.svg" alt="" />
       </span>
-      <span>
-        HealthCare <b>24 × 7</b>
-        <small>Connected care</small>
-      </span>
+      <span>HealthClinic <b>24x7</b><small>Connected care</small></span>
     </Link>
   );
 }
@@ -470,7 +458,7 @@ function Footer() {
   return (
     <footer className="footer">
       <div>
-        <span>HealthCare 24 × 7</span>
+        <span>HealthClinic 24x7</span>
         <small>Educational demo · Synthetic data</small>
       </div>
       <div>
@@ -589,7 +577,7 @@ function Auth() {
           }[mode]
         }
       </h2>
-      <p className="muted">Access your HealthCare 24 × 7 account.</p>
+      <p className="muted">Access your HealthClinic 24x7 account.</p>
       <form id="auth-form" onSubmit={submit}>
         {mode === "register" && (
           <label>
@@ -994,7 +982,7 @@ export async function payInvoice(id) {
       order_id: result.order.id,
       amount: result.order.amount,
       currency: "INR",
-      name: "HealthCare 24 × 7",
+      name: "HealthClinic 24x7",
       description: "Test payment",
       handler: async (p) => {
         try {

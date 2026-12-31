@@ -1185,3 +1185,7 @@ textarea {
     max-width: 350px;
   }
 }
+
+/* The same emblem is used in the header and browser icon. */
+.brandmark { background: none; box-shadow: none; border-radius: 0; }
+.brandmark img { display: block; width: 100%; height: 100%; }

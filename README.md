@@ -1,4 +1,6 @@
-# HealthCare 24 × 7
+# HealthClinic 24x7
+
+![HealthClinic 24x7 logo](public/healthclinic-logo.svg)
 
 A local healthcare platform demonstration built with React, Tailwind CSS, Express, Prisma and PostgreSQL. It uses synthetic accounts and records. It does not provide diagnoses, dispense medicines or support real patient use.
 
